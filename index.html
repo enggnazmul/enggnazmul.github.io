@@ -1,342 +1,108 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Portfolio of Engg. Nazmul Haque, an IT and Network Engineer specializing in networking, IT support, infrastructure, and hardware solutions.">
-    <meta name="author" content="Engg. Nazmul Haque">
-    <meta name="theme-color" content="#101b2d">
-    <title>Engg. Nazmul Haque | IT & Network Engineer</title>
-
-    <!-- Existing project stylesheets -->
-    <link rel="stylesheet" href="css/bootstrap.min.css">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="css/responsive.css">
-    <link rel="stylesheet" href="css/custom.css">
-    <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
-    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-
-    <style>
-        :root {
-            --navy: #101b2d;
-            --blue: #1677ff;
-            --cyan: #19c6d8;
-            --ink: #263449;
-            --muted: #68778c;
-            --light: #f4f7fb;
-            --white: #fff;
-        }
-        html { scroll-behavior: smooth; scroll-padding-top: 82px; }
-        body { color: var(--ink); font-family: "Segoe UI", Arial, sans-serif; line-height: 1.7; }
-        a { transition: .25s ease; }
-        .navbar { background: rgba(16,27,45,.97); padding: 12px 0; box-shadow: 0 5px 24px rgba(0,0,0,.12); }
-        .navbar-brand img { max-height: 48px; }
-        .navbar-nav .nav-link { color: #eaf1ff !important; font-weight: 600; margin-left: 10px; }
-        .navbar-nav .nav-link:hover, .navbar-nav .nav-link.active { color: var(--cyan) !important; }
-        .navbar-toggler { border-color: rgba(255,255,255,.45); color: white; }
-        .main-banner {
-            min-height: 690px; display: flex; align-items: center; justify-content: center;
-            text-align: center; padding: 130px 20px 100px; color: white;
-            background: linear-gradient(115deg, rgba(9,19,36,.94), rgba(13,57,91,.78)),
-                        url("uploads/banner-01.jpg") center/cover no-repeat;
-        }
-        .main-banner .heading { max-width: 900px; margin: auto; }
-        .eyebrow { color: var(--cyan); text-transform: uppercase; letter-spacing: 4px; font-weight: 700; font-size: 13px; }
-        .main-banner h1 { color: white; font-size: clamp(38px, 6vw, 68px); font-weight: 800; line-height: 1.12; margin: 15px 0 22px; }
-        .main-banner p { color: #e1eaf7; font-size: clamp(16px, 2vw, 20px); max-width: 720px; margin: 0 auto 25px; }
-        .cd-headline { color: #fff; font-size: 21px; margin-top: 22px; }
-        .cd-words-wrapper b { color: var(--cyan); }
-        .hero-actions { margin-top: 30px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-        .btn-modern { display: inline-block; padding: 12px 25px; border-radius: 30px; font-weight: 700; text-decoration: none !important; }
-        .btn-primary-modern { background: var(--blue); color: white; border: 1px solid var(--blue); }
-        .btn-outline-modern { border: 1px solid rgba(255,255,255,.75); color: white; }
-        .btn-primary-modern:hover { background: #075dcc; color: white; }
-        .btn-outline-modern:hover { background: white; color: var(--navy); }
-        .section { padding: 90px 0; }
-        .section-heading { margin-bottom: 42px; }
-        .section-heading .eyebrow { letter-spacing: 2px; }
-        .section-heading h2 { color: var(--navy); font-size: 36px; font-weight: 800; margin: 8px 0 12px; }
-        .section-heading p { color: var(--muted); max-width: 760px; }
-        .about-photo { width: 100%; max-height: 480px; object-fit: cover; border-radius: 18px; box-shadow: 0 18px 45px rgba(16,27,45,.14); }
-        .about-copy p { color: var(--muted); }
-        .skill-tags { display: flex; flex-wrap: wrap; gap: 9px; margin: 22px 0; }
-        .skill-tags span { background: #eaf3ff; color: #1459a6; border: 1px solid #d7e8ff; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 650; }
-        .service-card { height: 100%; background: white; border: 1px solid #e8edf4; border-radius: 16px; padding: 28px 24px; box-shadow: 0 8px 28px rgba(16,27,45,.05); transition: .25s ease; }
-        .service-card:hover { transform: translateY(-6px); box-shadow: 0 16px 35px rgba(16,27,45,.11); }
-        .service-icon { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 15px; background: #eaf3ff; color: var(--blue); font-size: 25px; margin-bottom: 18px; }
-        .service-card h3 { font-size: 20px; font-weight: 750; color: var(--navy); }
-        .service-card p { color: var(--muted); margin: 0; }
-        #services, #portfolio { background: var(--light); }
-        .gallery-menu { margin-bottom: 25px; }
-        .filter-button-group button { border: 1px solid #dce5f0; background: white; color: var(--ink); border-radius: 22px; padding: 8px 17px; margin: 4px; }
-        .filter-button-group button.active, .filter-button-group button:hover { background: var(--blue); border-color: var(--blue); color: white; }
-        .gallery-single { overflow: hidden; border-radius: 14px; margin-bottom: 24px; background: white; box-shadow: 0 8px 24px rgba(16,27,45,.08); }
-        .gallery-single img { width: 100%; height: 240px; object-fit: cover; transition: transform .35s ease; }
-        .gallery-single:hover img { transform: scale(1.05); }
-        .contact-panel { background: white; padding: 38px; border-radius: 18px; box-shadow: 0 14px 40px rgba(16,27,45,.09); }
-        .contact-panel label { display: block; font-weight: 650; margin: 0 0 7px; color: var(--ink); }
-        .contact-panel input, .contact-panel textarea { width: 100%; padding: 13px 15px; border: 1px solid #dce4ee; border-radius: 9px; margin-bottom: 19px; font: inherit; }
-        .contact-panel input:focus, .contact-panel textarea:focus { outline: 2px solid rgba(22,119,255,.18); border-color: var(--blue); }
-        .contact-panel textarea { min-height: 145px; resize: vertical; }
-        .contact-panel button { border: 0; cursor: pointer; }
-        .footer { background: var(--navy); color: #dce6f4; padding: 28px 0; text-align: center; }
-        .footer a { color: var(--cyan); text-decoration: none; }
-        #scroll-to-top { z-index: 999; }
-        @media (max-width: 767px) {
-            .main-banner { min-height: 600px; }
-            .section { padding: 65px 0; }
-            .section-heading h2 { font-size: 30px; }
-            .contact-panel { padding: 24px 18px; }
-            .navbar-nav .nav-link { margin-left: 0; }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071522">
+  <meta name="description" content="Portfolio of Engg. Nazmul Haque â€” IT and Network Engineer specializing in networking, infrastructure and technical support.">
+  <title>Engg. Nazmul Haque | IT & Network Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-
-<body id="page-top" class="politics_version">
-
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
-        <div class="container">
-            <a class="navbar-brand js-scroll-trigger" href="#page-top" aria-label="Go to homepage">
-                <img class="img-fluid" src="images/logo.png" alt="Nazmul Haque logo">
-            </a>
-            <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse"
-                data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false"
-                aria-label="Toggle navigation">
-                Menu <i class="fa fa-bars" aria-hidden="true"></i>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarResponsive">
-                <ul class="navbar-nav text-uppercase ml-auto">
-                    <li class="nav-item"><a class="nav-link js-scroll-trigger active" href="#home">Home</a></li>
-                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#about">About</a></li>
-                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#services">Services</a></li>
-                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#portfolio">Portfolio</a></li>
-                    <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#contact">Contact</a></li>
-                </ul>
-            </div>
+<body>
+  <div class="site-shell">
+    <header class="site-header" id="top">
+      <nav class="nav container" aria-label="Main navigation">
+        <a class="brand" href="#top" aria-label="Namul Tech home">
+          <img src="assets/namul-tech-logo.webp" alt="Namul Tech â€” Tech Revolution">
+        </a>
+        <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
+        <div class="nav-links" id="nav-links">
+          <a href="#home" class="active">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#work">Projects</a><a href="#contact" class="nav-cta">Let's talk <span>â†—</span></a>
         </div>
-    </nav>
+      </nav>
+    </header>
 
-    <!-- Hero -->
-    <section id="home" class="main-banner">
-        <div class="heading">
-            <div class="eyebrow">IT Infrastructure â€¢ Networking â€¢ Technical Support</div>
-            <h1>Hello, I'm<br>Engg. Nazmul Haque</h1>
-            <p>I build reliable, secure, and efficient IT environments through practical network engineering, infrastructure management, and technical support.</p>
-            <h3 class="cd-headline clip is-full-width">
-                <span>I'm a </span>
-                <span class="cd-words-wrapper">
-                    <b class="is-visible">Network Engineer</b>
-                    <b>IT Support Specialist</b>
-                    <b>Hardware Engineer</b>
-                    <b>Frontend Developer</b>
-                </span>
-            </h3>
-            <div class="hero-actions">
-                <a class="btn-modern btn-primary-modern" href="#portfolio">Explore My Work</a>
-                <a class="btn-modern btn-outline-modern" href="#contact">Get In Touch</a>
-            </div>
+    <main>
+      <section class="hero section" id="home">
+        <div class="hero-grid container">
+          <div class="hero-copy reveal">
+            <div class="eyebrow"><span class="status-dot"></span> Available for opportunities</div>
+            <p class="overline">IT INFRASTRUCTURE Â· NETWORKING Â· TECH SUPPORT</p>
+            <h1>Building reliable<br>technology for a <span>connected</span> world.</h1>
+            <p class="hero-intro">Hello, I'm <strong>Engg. Nazmul Haque</strong> â€” an IT &amp; Network Engineer focused on dependable networks, smart infrastructure, and practical technical solutions.</p>
+            <div class="hero-actions"><a class="button button-primary" href="#work">Explore my work <span>â†—</span></a><a class="button button-ghost" href="#contact">Get in touch</a></div>
+            <div class="hero-meta"><div><strong>IT &amp; Network</strong><span>Engineering focus</span></div><i></i><div><strong>Problem solver</strong><span>Technology enthusiast</span></div></div>
+          </div>
+          <div class="hero-visual reveal" aria-label="Namul Tech brand graphic">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="visual-card"><img src="assets/namul-tech-logo.webp" alt="NAMUL TECH â€” Tech Revolution"><div class="visual-caption"><span class="pulse"></span> TECHNOLOGY Â· INNOVATION Â· RELIABILITY</div></div>
+            <div class="float-chip chip-top"><span>âŒ˜</span> Network solutions</div>
+            <div class="float-chip chip-bottom"><span>âœ³</span> Tech revolution</div>
+          </div>
         </div>
-    </section>
+        <div class="hero-bottom container"><span>SCROLL TO DISCOVER</span><span class="scroll-line"></span><span>01 / 06</span></div>
+      </section>
 
-    <!-- About -->
-    <section id="about" class="section wb">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-6 mb-4 mb-md-0">
-                    <div class="section-heading">
-                        <div class="eyebrow">Get to know me</div>
-                        <h2>About Me</h2>
-                    </div>
-                    <div class="about-copy">
-                        <p>I am a dedicated IT professional with more than four years of hands-on experience supporting IT infrastructure, network operations, hardware, and technical services. I am currently part of the IT team at Bangladesh University of Business and Technology (BUBT), where I help maintain reliable network environments and smooth day-to-day technology operations.</p>
-                        <p>My technical interests include Cisco networking, MikroTik, routing and switching, server administration, network monitoring, and hardware troubleshooting. I am also pursuing a B.Sc. in Computer Science and Engineering to continue strengthening my technical knowledge and problem-solving skills.</p>
-                        <div class="skill-tags">
-                            <span>Cisco / CCNA</span><span>MikroTik / MTCNA</span>
-                            <span>Routing &amp; Switching</span><span>Windows Server</span>
-                            <span>LAN / WAN</span><span>Network Security</span>
-                            <span>Hardware Support</span><span>CCTV &amp; NMS</span>
-                        </div>
-                        <a href="https://drive.google.com/drive/folders/1bvqno7U7BeRPuoesgH_rOzcdagHQ6Z8I?usp=drive_link"
-                           class="btn-modern btn-primary-modern" target="_blank" rel="noopener noreferrer">
-                            Visit My Data Hub
-                        </a>
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <img src="uploads/about_04.jpg" alt="Nazmul Haque - IT and Network Engineer" class="about-photo">
-                </div>
-            </div>
+      <section class="section about-section" id="about">
+        <div class="container two-col">
+          <div class="section-intro reveal"><p class="overline">01 â€” A LITTLE INTRODUCTION</p><h2>Technology works best when <span>everything connects.</span></h2><p class="muted">I enjoy solving technical challenges and creating stable, efficient IT environments that help people and organizations work better.</p><a class="text-link" href="https://drive.google.com/drive/folders/1bvqno7U7BeRPuoesgH_rOzcdagHQ6Z8I?usp=drive_link" target="_blank" rel="noopener noreferrer">Visit my data hub <span>â†—</span></a></div>
+          <div class="about-content reveal"><p>I am a dedicated IT professional with more than four years of hands-on experience supporting IT infrastructure, network operations, hardware, and technical services. I am currently part of the IT team at Bangladesh University of Business and Technology (BUBT), helping maintain reliable network environments and smooth day-to-day technology operations.</p><p>My technical interests include Cisco networking, MikroTik, routing and switching, server administration, network monitoring, and hardware troubleshooting. I am also pursuing a B.Sc. in Computer Science and Engineering to continue strengthening my technical knowledge and problem-solving skills.</p><div class="about-note"><span class="note-mark">â€œ</span><p>Focused on learning, improving, and delivering dependable technology solutions.</p></div></div>
         </div>
-    </section>
+      </section>
 
-    <!-- Services -->
-    <section id="services" class="section">
-        <div class="container">
-            <div class="section-heading">
-                <div class="eyebrow">What I can do</div>
-                <h2>My Services</h2>
-                <p>I help organizations maintain dependable technology environments with practical, secure, and scalable IT solutions.</p>
-            </div>
-            <div class="row">
-                <div class="col-md-4 mb-4">
-                    <article class="service-card">
-                        <div class="service-icon"><i class="fa fa-sitemap" aria-hidden="true"></i></div>
-                        <h3>Network Engineering</h3>
-                        <p>Network planning, configuration, monitoring, and troubleshooting for reliable LAN and WAN connectivity.</p>
-                    </article>
-                </div>
-                <div class="col-md-4 mb-4">
-                    <article class="service-card">
-                        <div class="service-icon"><i class="fa fa-life-ring" aria-hidden="true"></i></div>
-                        <h3>IT Support</h3>
-                        <p>Technical assistance, system maintenance, software support, and effective troubleshooting for users.</p>
-                    </article>
-                </div>
-                <div class="col-md-4 mb-4">
-                    <article class="service-card">
-                        <div class="service-icon"><i class="fa fa-server" aria-hidden="true"></i></div>
-                        <h3>Server Administration</h3>
-                        <p>Support for Windows Server environments, user access, system services, and infrastructure operations.</p>
-                    </article>
-                </div>
-                <div class="col-md-4 mb-4">
-                    <article class="service-card">
-                        <div class="service-icon"><i class="fa fa-desktop" aria-hidden="true"></i></div>
-                        <h3>Hardware Solutions</h3>
-                        <p>Computer installation, hardware diagnosis, maintenance, upgrades, and performance optimization.</p>
-                    </article>
-                </div>
-                <div class="col-md-4 mb-4">
-                    <article class="service-card">
-                        <div class="service-icon"><i class="fa fa-shield" aria-hidden="true"></i></div>
-                        <h3>Network Security</h3>
-                        <p>Practical network protection, firewall configuration, access control, and security-focused maintenance.</p>
-                    </article>
-                </div>
-                <div class="col-md-4 mb-4">
-                    <article class="service-card">
-                        <div class="service-icon"><i class="fa fa-wifi" aria-hidden="true"></i></div>
-                        <h3>Cisco &amp; MikroTik</h3>
-                        <p>Router and switch configuration, routing, switching, and network troubleshooting using Cisco and MikroTik technologies.</p>
-                    </article>
-                </div>
-            </div>
+      <section class="section skills-section" id="skills">
+        <div class="container"><div class="section-heading reveal"><p class="overline">02 â€” MY TOOLKIT</p><h2>Technical <span>expertise</span></h2><p class="muted">Tools and technologies I work with and continue to develop.</p></div>
+          <div class="skill-grid">
+            <article class="skill-card reveal"><span class="skill-number">01</span><div class="skill-icon">âŒ˜</div><h3>Networking</h3><p>Cisco Â· CCNA concepts Â· MikroTik Â· MTCNA concepts Â· LAN/WAN Â· Routing &amp; Switching</p><div class="skill-line"><span style="width:88%"></span></div></article>
+            <article class="skill-card reveal"><span class="skill-number">02</span><div class="skill-icon">â–£</div><h3>Systems &amp; Servers</h3><p>Windows Server Â· System administration Â· User access Â· Infrastructure support</p><div class="skill-line"><span style="width:82%"></span></div></article>
+            <article class="skill-card reveal"><span class="skill-number">03</span><div class="skill-icon">âŒ</div><h3>IT Support</h3><p>Hardware troubleshooting Â· Software support Â· Installation Â· Maintenance</p><div class="skill-line"><span style="width:90%"></span></div></article>
+            <article class="skill-card reveal"><span class="skill-number">04</span><div class="skill-icon">â—ˆ</div><h3>Network Operations</h3><p>Network monitoring Â· CCTV Â· NMS Â· Connectivity troubleshooting Â· Security basics</p><div class="skill-line"><span style="width:80%"></span></div></article>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- Portfolio -->
-    <section id="portfolio" class="section">
-        <div class="container">
-            <div class="section-heading">
-                <div class="eyebrow">Selected work</div>
-                <h2>My Portfolio</h2>
-                <p>A selection of technical work and areas of practice across networking, infrastructure, and creative projects.</p>
-            </div>
-            <div class="gallery-menu row">
-                <div class="col-12">
-                    <div class="button-group filter-button-group text-left">
-                        <button class="active" type="button" data-filter="*">All</button>
-                        <button type="button" data-filter=".gal_a">Cisco &amp; MikroTik</button>
-                        <button type="button" data-filter=".gal_b">Creative Design</button>
-                        <button type="button" data-filter=".gal_c">Network Configuration</button>
-                    </div>
-                </div>
-            </div>
-            <div class="gallery-list row">
-                <div class="col-md-4 col-sm-6 gallery-grid gal_a gal_b">
-                    <div class="gallery-single fix">
-                        <img src="uploads/gallery_img-01.jpg" class="img-fluid" alt="Portfolio project 1">
-                        <div class="img-overlay"><a href="uploads/gallery_img-01.jpg" data-rel="prettyPhoto[gal]" class="hoverbutton global-radius" aria-label="View project image 1"><i class="fa fa-picture-o"></i></a></div>
-                    </div>
-                </div>
-                <div class="col-md-4 col-sm-6 gallery-grid gal_c gal_b">
-                    <div class="gallery-single fix">
-                        <img src="uploads/gallery_img-02.jpg" class="img-fluid" alt="Portfolio project 2">
-                        <div class="img-overlay"><a href="uploads/gallery_img-02.jpg" data-rel="prettyPhoto[gal]" class="hoverbutton global-radius" aria-label="View project image 2"><i class="fa fa-picture-o"></i></a></div>
-                    </div>
-                </div>
-                <div class="col-md-4 col-sm-6 gallery-grid gal_a gal_c">
-                    <div class="gallery-single fix">
-                        <img src="uploads/gallery_img-03.jpg" class="img-fluid" alt="Portfolio project 3">
-                        <div class="img-overlay"><a href="uploads/gallery_img-03.jpg" data-rel="prettyPhoto[gal]" class="hoverbutton global-radius" aria-label="View project image 3"><i class="fa fa-picture-o"></i></a></div>
-                    </div>
-                </div>
-                <div class="col-md-4 col-sm-6 gallery-grid gal_b gal_a">
-                    <div class="gallery-single fix">
-                        <img src="uploads/gallery_img-04.jpg" class="img-fluid" alt="Portfolio project 4">
-                        <div class="img-overlay"><a href="uploads/gallery_img-04.jpg" data-rel="prettyPhoto[gal]" class="hoverbutton global-radius" aria-label="View project image 4"><i class="fa fa-picture-o"></i></a></div>
-                    </div>
-                </div>
-                <div class="col-md-4 col-sm-6 gallery-grid gal_a gal_c">
-                    <div class="gallery-single fix">
-                        <img src="uploads/gallery_img-05.jpg" class="img-fluid" alt="Portfolio project 5">
-                        <div class="img-overlay"><a href="uploads/gallery_img-05.jpg" data-rel="prettyPhoto[gal]" class="hoverbutton global-radius" aria-label="View project image 5"><i class="fa fa-picture-o"></i></a></div>
-                    </div>
-                </div>
-                <div class="col-md-4 col-sm-6 gallery-grid gal_c gal_a">
-                    <div class="gallery-single fix">
-                        <img src="uploads/gallery_img-06.jpg" class="img-fluid" alt="Portfolio project 6">
-                        <div class="img-overlay"><a href="uploads/gallery_img-06.jpg" data-rel="prettyPhoto[gal]" class="hoverbutton global-radius" aria-label="View project image 6"><i class="fa fa-picture-o"></i></a></div>
-                    </div>
-                </div>
-            </div>
+      <section class="section services-section" id="services">
+        <div class="container"><div class="section-heading reveal"><p class="overline">03 â€” WHAT I DO</p><h2>Services &amp; <span>solutions</span></h2><p class="muted">Practical support for the technology that keeps your work moving.</p></div>
+          <div class="service-grid">
+            <article class="service-card reveal"><span class="service-icon">âŒ˜</span><h3>Network Engineering</h3><p>Network planning, configuration, monitoring, and troubleshooting for reliable LAN and WAN connectivity.</p><span class="card-arrow">â†—</span></article>
+            <article class="service-card reveal"><span class="service-icon">âŒ</span><h3>IT Support</h3><p>Technical assistance, system maintenance, software support, and effective user-focused troubleshooting.</p><span class="card-arrow">â†—</span></article>
+            <article class="service-card reveal"><span class="service-icon">â–£</span><h3>Server Administration</h3><p>Support for Windows Server environments, user access, system services, and infrastructure operations.</p><span class="card-arrow">â†—</span></article>
+            <article class="service-card reveal"><span class="service-icon">â—«</span><h3>Hardware Solutions</h3><p>Computer installation, hardware diagnosis, maintenance, upgrades, and performance optimization.</p><span class="card-arrow">â†—</span></article>
+            <article class="service-card reveal"><span class="service-icon">â¬¡</span><h3>Network Security</h3><p>Practical network protection, firewall configuration, access control, and security-minded maintenance.</p><span class="card-arrow">â†—</span></article>
+            <article class="service-card reveal"><span class="service-icon">âŒ—</span><h3>Cisco &amp; MikroTik</h3><p>Router and switch configuration, routing, switching, and network troubleshooting.</p><span class="card-arrow">â†—</span></article>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- Contact -->
-    <section id="contact" class="section">
-        <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <div class="contact-panel">
-                        <div class="section-heading text-center">
-                            <div class="eyebrow">Let's connect</div>
-                            <h2>Get In Touch</h2>
-                            <p>Have a project, a technical question, or an opportunity to discuss? Send me a message.</p>
-                        </div>
-                        <form action="https://formspree.io/f/mgvvelag" method="POST">
-                            <label for="full_name">Full Name</label>
-                            <input type="text" name="name" id="full_name" autocomplete="name" placeholder="Enter your full name" required>
-
-                            <label for="email">Email Address</label>
-                            <input type="email" name="email" id="email" autocomplete="email" placeholder="Enter your email address" required>
-
-                            <label for="contact_number">Contact Number <span class="text-muted">(optional)</span></label>
-                            <input type="tel" name="phone" id="contact_number" autocomplete="tel" placeholder="Enter your phone number">
-
-                            <label for="message">Your Message</label>
-                            <textarea name="message" id="message" placeholder="How can I help you?" required></textarea>
-
-                            <button type="submit" class="btn-modern btn-primary-modern">Send Message <i class="fa fa-paper-plane" aria-hidden="true"></i></button>
-                        </form>
-                    </div>
-                </div>
-            </div>
+      <section class="section work-section" id="work">
+        <div class="container"><div class="section-heading reveal"><p class="overline">04 â€” SELECTED WORK</p><h2>Projects &amp; <span>practice areas</span></h2><p class="muted">A showcase structure for your network builds, technical case studies, and creative work.</p></div>
+          <div class="project-grid">
+            <article class="project-card project-large reveal"><div class="project-art art-network"><div class="network-node n1">CORE</div><div class="network-node n2">SW</div><div class="network-node n3">AP</div><div class="network-node n4">PC</div><div class="network-lines"></div></div><div class="project-info"><div><span class="project-type">NETWORKING</span><h3>Network Infrastructure</h3><p>Network design, routing, switching, and connectivity solutions.</p></div><span class="project-index">01</span></div></article>
+            <article class="project-card reveal"><div class="project-art art-server"><div class="server-stack"><i></i><i></i><i></i></div><span class="server-glow"></span></div><div class="project-info"><div><span class="project-type">SYSTEMS</span><h3>Server &amp; IT Operations</h3><p>Infrastructure support and system administration.</p></div><span class="project-index">02</span></div></article>
+            <article class="project-card reveal"><div class="project-art art-security"><div class="shield-shape">âœ§</div><div class="security-ring"></div></div><div class="project-info"><div><span class="project-type">SECURITY</span><h3>Network Monitoring</h3><p>Monitoring, troubleshooting, and network reliability.</p></div><span class="project-index">03</span></div></article>
+          </div>
+          <p class="project-disclaimer">Replace these showcase cards with your real project screenshots, diagrams, and case studies as you add them.</p>
         </div>
-    </section>
+      </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <p class="mb-1">&copy; 2026 Engg. Nazmul Haque. All rights reserved.</p>
-            <p class="mb-0">IT &amp; Network Engineer Â· <a href="mailto:nazmul.csit@gmail.com">nazmul.csit@gmail.com</a> Â· <a href="tel:+8801922668567">01922-668567</a></p>
-        </div>
-    </footer>
+      <section class="section journey-section" id="journey">
+        <div class="container journey-wrap"><div class="section-heading reveal"><p class="overline">05 â€” MY JOURNEY</p><h2>Experience &amp; <span>education</span></h2></div><div class="timeline">
+          <article class="timeline-item reveal"><span class="timeline-dot"></span><div class="timeline-date">CURRENT</div><div><h3>IT Team â€” Bangladesh University of Business and Technology (BUBT)</h3><p>Supporting network environments and day-to-day IT operations.</p></div></article>
+          <article class="timeline-item reveal"><span class="timeline-dot"></span><div class="timeline-date">EDUCATION</div><div><h3>B.Sc. in Computer Science &amp; Engineering</h3><p>Currently pursuing a degree to strengthen technical knowledge and problem-solving skills.</p></div></article>
+          <article class="timeline-item reveal"><span class="timeline-dot"></span><div class="timeline-date">PROFESSIONAL FOCUS</div><div><h3>IT Infrastructure &amp; Network Engineering</h3><p>Hands-on focus across networking, hardware, technical support, and infrastructure.</p></div></article>
+        </div></div>
+      </section>
 
-    <a href="#page-top" id="scroll-to-top" class="dmtop global-radius" aria-label="Back to top">
-        <i class="fa fa-angle-up" aria-hidden="true"></i>
-    </a>
+      <section class="contact-section section" id="contact"><div class="container contact-wrap"><div class="contact-copy reveal"><p class="overline">06 â€” LET'S CONNECT</p><h2>Have a project or opportunity in <span>mind?</span></h2><p>Let's talk about networking, IT support, infrastructure, or how I can contribute to your team.</p><a class="contact-email" href="mailto:nazmul.csit@gmail.com">nazmul.csit@gmail.com <span>â†—</span></a><div class="contact-phone">Phone <a href="tel:+8801922668567">+880 1922-668567</a></div></div>
+        <form class="contact-form reveal" action="https://formspree.io/f/mgvvelag" method="POST"><div class="form-heading">Send a message <span>âœ³</span></div><label for="name">Your name</label><input id="name" name="name" type="text" placeholder="Enter your name" autocomplete="name" required><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required><label for="message">How can I help?</label><textarea id="message" name="message" rows="4" placeholder="Tell me a little about your project..." required></textarea><button class="button button-primary" type="submit">Send message <span>â†—</span></button><p class="form-note">This form uses your existing Formspree endpoint.</p></form>
+      </div></section>
+    </main>
 
-    <!-- JavaScript -->
-    <script src="js/all.js"></script>
-    <script src="js/jquery.mobile.customized.min.js"></script>
-    <script src="js/jquery.easing.1.3.js"></script>
-    <script src="js/parallaxie.js"></script>
-    <script src="js/headline.js"></script>
-    <script src="js/jqBootstrapValidation.js"></script>
-    <script src="js/contact_me.js"></script>
-    <script src="js/custom.js"></script>
-    <script src="js/jquery.vide.js"></script>
+    <footer class="footer"><div class="container footer-inner"><a class="footer-brand" href="#top"><img src="assets/namul-tech-logo.webp" alt="Namul Tech logo"></a><p>Â© <span id="year">2026</span> Engg. Nazmul Haque Â· NAMUL TECH. All rights reserved.</p><a href="#top" class="back-top">Back to top â†‘</a></div></footer>
+  </div>
 </body>
 </html>
